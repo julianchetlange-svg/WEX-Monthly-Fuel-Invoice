@@ -64,6 +64,17 @@ def classify(row):
     return pd.Series({'Class':cls,'Basis':basis,'GL':gl,'LocCode':loc})
 d[['Class','Basis','GL','LocCodeFinal']] = d.apply(classify, axis=1)
 d['LocCode'] = d['LocCodeFinal']
+# ---- unit moves: before the first effective date bill to the WEX card account; from each date on, bill to that move's location
+import os
+MOVES = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'unit_moves.csv')
+moves = pd.read_csv(MOVES, dtype=str, parse_dates=['effective_date']) if os.path.exists(MOVES) else pd.DataFrame(columns=['unit','effective_date','location_code','note'])
+d['TranDT'] = pd.to_datetime(d.TranDate)
+d['Moved'] = d.ComVehNum.isin(set(moves.unit))
+for u, mv in moves.sort_values('effective_date').groupby('unit'):
+    idx = d.index[d.ComVehNum == u]
+    for i in idx:
+        hit = mv[mv.effective_date <= d.at[i,'TranDT']]
+        d.at[i,'LocCode'] = hit.location_code.iloc[-1] if len(hit) else d.at[i,'CardLoc']
 d['LocName'] = d.LocCode.map(loc_name)
 d['LocDisp'] = d.LocCode.where(~d.LocCode.str.isdigit(), d.LocCode.str.zfill(3))
 d['Region'] = d.LocCode.map(loc_region)
@@ -76,7 +87,11 @@ for u, g in d[~d.OnRoster & ~d.Generic].groupby('ComVehNum'):
 for u, g in d[d.Generic].groupby('ComVehNum'):
     u6644=g[g.GL=='6644'].NetTotal.sum(); u6604=g[g.GL=='6604'].NetTotal.sum()
     flags.append({'type':'Generic card','unit':u,'detail':f"Card account {g.AcctName.iloc[0]}; unleaded ${u6644:,.2f} → 6644, diesel/DEF ${u6604:,.2f} → 6604",'amount':round(g.NetTotal.sum(),2)})
-mm = d[d.OnRoster & (d.CardLoc != d.LocCode)]
+for u, g in d[d.Moved].groupby('ComVehNum'):
+    note = moves[moves.unit == u].note.iloc[-1]
+    parts = [f"{loc.zfill(3) if loc.isdigit() else loc} {loc_name(loc)}: ${a:,.2f}" for loc, a in g.groupby('LocCode', sort=False).NetTotal.sum().items()]
+    flags.append({'type':'Unit moved','unit':u,'detail':f"{note}. Split by transaction date → " + '; '.join(parts),'amount':round(g.NetTotal.sum(),2)})
+mm = d[d.OnRoster & ~d.Moved & (d.CardLoc != d.LocCode)]
 for u, g in mm.groupby('ComVehNum'):
     flags.append({'type':'Card account ≠ roster location','unit':u,'detail':f"WEX card in account {g.AcctName.iloc[0]}, roster bills to {g.LocCode.iloc[0]} {g.LocName.iloc[0]} (billed per roster)",'amount':round(g.NetTotal.sum(),2)})
 gt = d[(d.Class=='Truck') & d.OnRoster & d.ProductName.isin(UNL)]

@@ -16,7 +16,9 @@ Monthly breakdown of McCoy's WEX fuel card bill. Spend is coded to GL accounts a
 | Small items (additive, merchandise, discounts) | Same code as the unit's fuel |
 | Fallback (generic cards, units not on roster): diesel/DEF / gasoline | 6604 / 6644 |
 
-**Location:** roster units bill to the current roster's Billing Location. Units not on the roster (leaving the fleet) and generic cards bill to the WEX card account.
+**Location:** roster units bill to the current roster's Billing Location.
+
+**Unit moves:** `scripts/unit_moves.csv` lists units that changed location (unit, effective date, new location code). Fuel bought before a unit's first effective date bills to its WEX card account. Fuel bought on or after each effective date bills to that move's location. Units not on the roster (leaving the fleet) and generic cards bill to the WEX card account.
 
 ## Running a new month
 You need two files: the WEX breakdown export (`WEX_<acct>_Breakdown.xls`) and the Daily Fleet Asset Report (`.xlsx`).
