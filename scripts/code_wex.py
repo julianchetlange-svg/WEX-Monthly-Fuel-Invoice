@@ -9,6 +9,7 @@ d = t[t.Type == 12].copy()
 anc = pd.read_excel(WEX, sheet_name='Ancillary')
 hdr = pd.read_excel(WEX, sheet_name='Header')
 ft = pd.read_excel(WEX, sheet_name='FileTrailer')
+inv = pd.read_excel(WEX, sheet_name='Invoice', dtype={'InvNum':str})
 
 def bcode(row):
     m = re.match(r'^(\d+)\s', str(row['Billing Location']))
@@ -108,6 +109,7 @@ out = {
   'invoice_total': float(ft.TotNetAmt[0]), 'coded_total': round(float(summ.Amount.sum()),2),
   'fee': {'desc': 'WEX overnight delivery' if 'OVERNIGHT' in str(anc.AncDesc[0]) else str(anc.AncDesc[0]).title(), 'amount': fee},
   'payments': float(-ft.TotPayAmt[0]),
+  'invoice_num': str(inv.InvNum[0]), 'invoice_date': pd.to_datetime(inv.InvDate[0]).strftime('%b %-d, %Y'),
   'tx_count': int(len(d)), 'units': int(d.ComVehNum.nunique()),
   'summary': summ.to_dict('records'), 'flags': flags,
   'detail': detail.round({'QtyPurchased':3,'NetTotal':2}).fillna('').to_dict('records'),

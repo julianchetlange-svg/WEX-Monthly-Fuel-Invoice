@@ -95,6 +95,7 @@ footer{margin-top:36px;color:var(--text-secondary);font-size:12px}
       <button class="primary" onclick="dlSummary()">Accounting summary · Location × GL (CSV)</button>
       <button onclick="dlPivot()">Location by GL, one row per location (CSV)</button>
       <button onclick="dlDetail()">Transaction detail with coding (CSV)</button>
+      <button id="invBtn" onclick="dlInvoice()" hidden>WEX invoice (PDF)</button>
     </div>
     <p class="muted" style="margin:10px 0 0">Every download includes all coded charges, including the WEX overnight fee, and totals to <b id="dlTotal"></b>, which matches the WEX invoice.</p>
   </div>
@@ -178,7 +179,7 @@ const sum = (rows,f) => rows.reduce((a,r)=>a+f(r),0);
 const total = sum(S,r=>r.Amount);
 
 // ---- meta + KPIs
-$('#meta').textContent = `${num(DATA.tx_count)} transactions · ${num(DATA.units)} units/cards · file created ${DATA.created}`;
+$('#meta').textContent = `Invoice #${DATA.invoice_num} · ${num(DATA.tx_count)} transactions · ${num(DATA.units)} units/cards · file created ${DATA.created}`;
 $('#dlTotal').textContent = usd(total);
 let k = `<div class="card kpi"><div class="label">WEX invoice total</div><div class="val">${usd0(DATA.invoice_total)}</div>
   <div class="sub">${num(sum(S,r=>r.Gallons))} gallons</div></div>`;
@@ -320,6 +321,13 @@ function dlPivot(){
   rows.push(['','','TOTAL',...GLS.map(g=>sum(S.filter(r=>r.GL===g.code),r=>r.Amount).toFixed(2)),total.toFixed(2)]);
   save(`WEX_${tag}_Location_by_GL.csv`, rows);
 }
+function dlInvoice(){
+  const bin=atob(DATA.invoice_pdf), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));
+  a.download=`WEX_Invoice_${DATA.invoice_num}_${tag.split('_').pop()}.pdf`; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+}
+if (DATA.invoice_pdf){ const b=$('#invBtn'); b.hidden=false; b.textContent=`WEX invoice #${DATA.invoice_num} (PDF)`; }
 function dlDetail(){
   const cols=['TranDate','AcctName','ComVehNum','Class','Basis','Region','LocDisp','LocName','GL','GLDesc','DriverLName','DriverFName','SiteName','SiteCity','SiteState','ProductName','ProductDesc','UnitOfMeasure','QtyPurchased','NetTotal'];
   const head=['Date','WEX Card Account','Unit','Asset Class','Coding Basis','Region','Location Code','Location Name','GL Code','GL Description','Driver Last','Driver First','Site','City','State','Product','Product Description','UOM','Qty','Amount'];

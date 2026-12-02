@@ -7,8 +7,13 @@ OUT="$ROOT/reports/$MONTH"; mkdir -p "$OUT"
 ACCT="$(basename "$WEX" | sed -E 's/^WEX_([0-9]+).*/\1/')"
 TAG="${ACCT}_$(date -d "$MONTH-01" +%b%Y)"
 python3 "$HERE/code_wex.py" "$WEX" "$ROSTER" "$OUT/data.json" > /dev/null
+# Render WEX's printed invoice tab to PDF (needs LibreOffice); skipped if unavailable
+PDF="$OUT/invoice.pdf"
+if command -v soffice >/dev/null; then
+  timeout 300 python3 "$HERE/sheet_to_pdf.py" "$WEX" "Remit Retail 1" "$PDF" > /dev/null || echo "Invoice PDF skipped"
+else echo "LibreOffice not found; invoice PDF skipped"; fi
 python3 "$HERE/build.py" "$OUT/data.json" "$HERE/template.html" "$OUT/index.html" \
-  --tag "$TAG" --src-wex "$WEX" --src-roster "$ROSTER" "$@"
-rm "$OUT/data.json"
+  --tag "$TAG" --src-wex "$WEX" --src-roster "$ROSTER" --invoice-pdf "$PDF" "$@"
+rm -f "$OUT/data.json" "$PDF"
 cp "$OUT/index.html" "$ROOT/index.html"
 echo "Built reports/$MONTH/index.html and updated index.html (latest)."

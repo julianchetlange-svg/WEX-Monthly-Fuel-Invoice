@@ -22,10 +22,10 @@ Monthly breakdown of McCoy's WEX fuel card bill. Spend is coded to GL accounts a
 You need two files: the WEX breakdown export (`WEX_<acct>_Breakdown.xls`) and the Daily Fleet Asset Report (`.xlsx`).
 
 ```bash
-pip install pandas xlrd openpyxl
+pip install pandas xlrd openpyxl   # plus LibreOffice for the invoice PDF
 scripts/run_month.sh path/to/WEX_0116823122_Breakdown.xls path/to/Daily_Fleet_Asset_Report.xlsx 2026-12 --no-drivers
 ```
 
-This writes `reports/2026-12/index.html` and copies it to the root `index.html`. Drop `--no-drivers` to keep driver names in the transaction detail. The raw `.xls` and `.xlsx` files are git-ignored and never committed.
+The report includes a download of WEX's own invoice page as a PDF, rendered from the file's "Remit Retail 1" tab. It writes `reports/2026-12/index.html` and copies it to the root `index.html`. Drop `--no-drivers` to keep driver names in the transaction detail. The raw `.xls` and `.xlsx` files are git-ignored and never committed.
 
 **Reconciliation check:** the page's Reconciliation panel should show a $0.00 difference against the WEX file trailer total.
