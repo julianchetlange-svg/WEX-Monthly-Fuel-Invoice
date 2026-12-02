@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McCoy's · WEX Fuel Card Bill Summary — __PERIOD_LABEL__</title>
+<style>
+:root{
+  --surface-0:#f6f6f4; --surface-1:#ffffff; --border:#e3e3e0; --grid:#ececea;
+  --text-primary:#191919; --text-secondary:#666666; --accent:#0d5540;
+  --s1:#167a52; --s2:#f47230; --s3:#257de0; --s4:#f2a600; --brand:#0d5540; --brand-yellow:#ffe901; --warn-bg:#fff6e0; --warn-ink:#7a5200;
+  --row-hover:#eef5f1;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --surface-0:#111111; --surface-1:#191919; --border:#2e2e2e; --grid:#262626;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --accent:#2fa874;
+    --s1:#2fa874; --s2:#e76624; --s3:#338ced; --s4:#d28e05; --warn-bg:#2d2410; --warn-ink:#f2c46a;
+    --row-hover:#1c2622;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface-0);color:var(--text-primary);
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-variant-numeric:tabular-nums}
+.wrap{max-width:1180px;margin:0 auto;padding:4px 24px 64px}
+.brandbar{background:var(--brand);border-bottom:5px solid var(--brand-yellow)}
+.brandbar .in{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;gap:20px}
+.brandbar img{height:46px;width:auto;border-radius:3px;display:block}
+header h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em;color:#fff}
+header p{margin:0;color:#cfe3d9}
+section{margin-top:28px}
+h2{font-size:17px;margin:0 0 12px;color:var(--accent)}
+.card{background:var(--surface-1);border:1px solid var(--border);border-radius:10px;padding:18px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.kpi .label{color:var(--text-secondary);font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+.kpi .val{font-size:26px;font-weight:650;margin-top:4px}
+.kpi .sub{color:var(--text-secondary);font-size:12.5px;margin-top:2px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface-1);color:var(--text-primary);
+  padding:8px 14px;border-radius:8px}
+button.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-yellow);font-weight:600}
+button:hover{filter:brightness(.96)}
+.muted{color:var(--text-secondary)}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--text-secondary);margin-bottom:8px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+#chart{position:relative}
+#chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--border);border-radius:8px;
+  padding:8px 10px;font-size:12.5px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;min-width:190px;z-index:5}
+.tip b{display:block;margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .r span:first-child{display:flex;align-items:center;gap:6px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
+th{font-size:12px;color:var(--text-secondary);font-weight:600;text-transform:uppercase;letter-spacing:.03em;position:sticky;top:0;background:var(--surface-1)}
+th:first-child,td:first-child{text-align:left}
+tr.company td{font-weight:700;border-top:3px solid var(--brand);background:rgba(13,85,64,.06)}
+tr.region td{font-weight:600;cursor:pointer}
+tr.region td:first-child::before{content:"▸";display:inline-block;width:16px;color:var(--text-secondary);transition:transform .15s}
+tr.region.open td:first-child::before{transform:rotate(90deg)}
+tr.loc td:first-child{padding-left:34px}
+tr.loc{display:none}
+tr.loc.show{display:table-row}
+tbody tr:hover{background:var(--row-hover)}
+td.z{color:var(--text-secondary)}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+input[type=search]{font:inherit;padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-1);color:var(--text-primary);min-width:240px}
+.scroll{max-height:640px;overflow:auto}
+.flag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn-ink);font-size:12px;font-weight:600}
+.recon td{border-bottom:1px solid var(--grid)}
+.recon tr.tot td{font-weight:700;border-top:2px solid var(--text-primary)}
+ul.rules{margin:0;padding-left:20px} ul.rules li{margin:4px 0}
+code{font-size:12.5px;background:var(--grid);padding:1px 5px;border-radius:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+footer{margin-top:36px;color:var(--text-secondary);font-size:12px}
+</style>
+</head>
+<body>
+<header class="brandbar"><div class="in">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFYAAAAuCAYAAACyJ+5bAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAABWlSURBVGhD7ZppkFzXdd9/9629Ty8zPftggAEwALESACmQIEjQNGlTtiLH1OK9bJkql1y2I3+Iy3GqXKlIVUlVKpVyUi7ZVpxEkSPLtGzZliVLFixqISmRgAiQ2MnhABjM9Cw9M73367fefHg9w5meBWRkf4nxrxpUod999973v/ee8z/nXJH84BnJPfyjQ+n84R7+cXCP2H8iiK1MgQAURaKrEkV0Pv3nCwkEAXiBwA+2JmZTYoWAuOnTm7LpTblEtaCzyT9bBIDlKizWdOarBrWW1tkEtiI2FfV4cGeVnzxW5MBgA0MN2mt1DyCwHIXrszG+9Ho3z1/P0nI3WtQNxGpqwDPHivzmU1P0d9lcmknw7TfSWK56j1sgHfM4tqPGsZEat5Yi/NsvjvHim2lkBzfriBVCcnxHjY+dmWZff5PPvdzLX13ooWGrHZwKgkAQyNAWC7HRDgdSIOU7WwtFSCJ6gBDgegJPChQhkVLgS7GuEyEkuiJRFYkvBa4vkPLtwRVFooi3X5DteQgRvtvuhSAASTiOaI8VyLC9AIQiieo+igDLDb9ftCeSiXo8sb/Ezz88R7mp8exn9rNY01fHpJNYTZU8c2yBj5wuMFsx+M9fGyERCXj/0eK6lxxP4cuv5zh3M0Uu4XJyV4WHx6pvNxDwl6/2cGUmTtNRV34K/+kgW1UkT+xf5vF9JWJGwKXpBBVL4/holWJd57/8/TBBoCCAiB7wyJ4yD42V6Um6VCyNi3cSnL2apdLUEULy+P4S79lVIRXxAbg2G2N6OcJY3mJXjwVto/bpbw3i+YIfO7LISM5masnkhTfSXJpJkIp4nNpT4l8cXUQVcPZalt6UQ3fS4fJMgu9OdJGOeXz0dIEz+0p8/E/38PyN7JqvgnWWVxWSRMRHUWC2bDJfNTk4tMwHji+ExLThBoKbixFem0rSk3Q5s6/M+48urj6XwMWpBBPzMRxPkom79CQdFAGLNYNiXccPBEJIHtlT5tnTBe4fqaOpkmMjNRqOyu58k8nFCL/39RGC9gI8c2KeDx4vMt7XIKIHuL7Cqd1lduct/uibg1Qsjf19DX788BL5pAPA89czvDbt89CuKid3VZDt+f3Vqz04nsLj4yXu31HnwlSCm8Uot5YiPLK3zG/96BQ7u1sIYE+vRdz0iZs+UV1yaTpBqakzXTLRNUlfxl7DToh1VleI8ChJCbar4PqCqO7Tk3TX/fWlHHoSLlHDJxt32dvbJJ901v1FjQBVkRweqvNLpwr89tO3+e2nb/MrZ6Y5MVpFAIYa8NPvmec9u6r0phxycZd9/U2ODtfoSbpk497qgh4bqfLMsSIP7qoykHbIxj16Uw6Hhhq899ASh4bqKArEDJ/uuEu+PdeumEfc8OmKefQk278nXHQtQFclmZhHPumQiXmYWkBfyuFHDixzZLhBJuaRjnkcGmww1mPRl3JIRjw0ReIHAscLT5KhbTR4G90ZKwJArBzgDRBAOhZOOhPzGNpkxQDipsdTB5f42ZPzvPfQEj96cIkPP7DAz52cQ1UkXTGPI8M1uqLe6jumFhAzQnm3dvTH95e4b6BB3AiP+AoMVTKQtjk6Ul9jQ98l2ttYCMgmXO4baKCu6ctoL8JmbGz2G1sSuwXWTjsT9+hOuOQSDj3tY9fpGdMxjwMDDUa7WxiaxNBCEh4dL5OJu6QiPoYWOi1Wvm8Lh7erp7VKeCcMVdLftfnirnbW2akE2xPMVQ2qLY1Ahk40YfrrFvr/FdsS6wdQb2nMVQz8AFxf4Pmhb0xGfHqSDrm4R8wIcLwwEpES5qsGDVvF0EIPLiUs1nXeKkZpOiqGKskn3XVKQkqYLplcn4tRamwU3SvkAwQyjHy8NZHPihIoN3UsVyGQUG+plJsa5aZGxVIJZKhWijUd21NYqut843qGiYUoDUfFDwRxw8dsB0QSKJQNppZNLGdbqjZg29a2q/DmfIy/u5Sj5SnUWyrVloYXCOKmT1/KIRt3cX3BckPHaxP/lddzTCxEsdvC2XYVXp5M8dmX+nhjPgZt2bQWXiA4eyXDp745yCs3U+uedWKmZHJhKsHtpQjBmm6khO9PJbkxH6Nuq8yUTa4U4lwrxLm5GMULBA1b4UuvdTNfMVioGlycSjJTNpmrGMxXDVQllF+05/TFiz08d76XOyUTr71xOjf/ZtiW2JarcmMuxpcvddNyVWotjblquCNihs9wtsVA2qbZ/ghEqBg+93IvVwtxLFdBApWWxsWpJF++lOOVyc1Js32F6/Nx/uZiD99+I43cYvoSeO58L//6uT184XwP1pqoRyL4/q0UXzifZ2opggBKDZ25qhk+l5LbyxH+29lhZsoRFAE/dniRgbTNjbk4by1EabkqjhfO2/UEz53r5S/O53l9OsF0yaTc1PH8bWmDuxHbCdeHclPD8RRSEZ/xfoudPS0atsKtpciqgN6A9ioHgcDxw10TdJrLtjiX7eSGFyirO6Sz3WJd507JpGxt/pFfuZTjzYUYI7kWh4frHBqqc2S4TtPROHcryVzNIJCCiB6Q73J44c0uzl7NsNTQWWpoFGsGALoqObGjSs1W+e/fGeR3/3oXXzifZ64SPt8OG2e1DVxfULE0XF+QMH2GMy3ySZtqS2NqKbK1i2xjumTye2eHeeZTh5hYjBGsiZhW0PIEF+8k+NQ3Bvjc93rXHfUN2OJZ3daYmI9Sbmo8NFbhZ0/Osb+/QaWp8eIbaWxHRUqotlR+5wtj/MevjHJ9Lk4gBXdKEc5eyxDIMGD63ffd5OmDS9xajPD3V7K8Np2gukXiZS3eFbFeoFCs6bQchUzcZShjk4r6NByVUvPug2mqJB31GEg5GMrmiR3bU7k4leS/nh3hs9/t35T8ddjYBUj4/u0ktxajjPW0eM/OKsmIz1xN57uTXawclkAK6rZGs+24AIo1g69fyfG1y1n8QJCK+Pz6E3f49SfucGiwjq6GzvhueFfEBgEs1XUsVyVmBKRjHpoSet+KdXdis3GXpw4u8Rs/fGeDKliBlGFsvlg3KDXWx9/vBlNLkdDuAwnTZ7Guc/ZqlvlK+NtW8HzBW8Uof/DNIZ6/nsbxBANpmw8cX+BXH5/mobEypt5pxzbiXRErERTrBk1HQRESTZF4gaDU1Fmq352EiBYwlLE5ONQg2iH0V6Crkh25Fo/vC2P+TvXwTjFTNplaNmnYCkJAoWzy1Us5HH+T1exA01E5dyvFf/rqDv7k5V7mKibZuMeZ8TKPjZcZ2Eozr8G7IhYkC22NupJRcjzBciPUiltBVyURLSC6usvlOl36NiQxw+fEaJV/9eQUv/Dw7Lud4CpqLY3lRqhgABq2yu2laGezTSGlpOEovHIzxR9/Z5C/udhNsWaQjYcBz45cq/OVDXjX8w5NQShHaE94oaZvmuxdQcz0OTlW4edOznFkqN75eB00NdzVj+0t8cBobYsFuDt8GTpbX4ZaJZBsW0pZQT7p8L6ji/zaD03zkdMF3lqI8pVL3dwpmQQSelMOvSnnbn76nRG71ljXWir1lorbPlIVS2OmFNnUyay8F6b7Knz0sQIHBhqhRtziSIqOKGuzL1hpI8Tmz38QDGRsfuGhOT7xE5P8zo/fIh4JKJQNqpZGIMPAKG5ubsbWYltiVUWSjnmM5iw0JUxGp2MeFUuj3gqTv+WmxnJdZyhjI9qh5c7uFumYh+crtDyFoL1TRNsTN+ww1Fy7YKoi6Um6jPVa7bh/c8aEgL4um935Jt0JB1XZ3AYnTZ9U1MNoJ08Sps+OnLWpw+zESuLeVCXHRqrs72+QinqItl/R1M3HXIttiY2ZPsd31Hj20QJxw2co7fDkfcu0XIXFuk4QQNnSiOg+Hzwxj9qu6v7KmRmOjdRoOgoTCzFmKwa2q9ByFRZqOt+/lWSxLdJXYGqSJ/aX+PiTd3jqwPIWtIZ4+tASv/nkHc6Ml4ht4aH39Tc4PFgnG3cB2J23ePbRArq6eft1EOGyxgyfT/zEJP/mvbfZ399EV0LC38nibEuspkpySYd9/U00NUyCD2dtlhs6pYZG01WZrxrYnsKuHgtFAVWB4ztq9HU5+FLwmRf7+fS3B3h1KsGrU0n+/Hyef/+lnQQd1ClCcv9IjacPLq1m+rfC7rzFUweWuX9HHWWLHZuJeeTiLpF2QiUV9djbZ60r29wNqoB9/U0ODjZIRTxEu0r0A+vYFRPWuUCFchhO1loqyw0NLwi76WwnZZgw+cNvDfKL//M+fvl/7eeTfzvKbNkECY6vsDbLudl4K2Hy2o/pbCcBN1DWBQsb+9k4v3eCznf8u9wnWMG2xG6FmZJJsWZQKJvMlMwtwp8QklDwL1QN5ioGdrswJ4HFmhbmDTZ53fUFZUtd3ZEXbiepWGH9rBMrWbjtdtLKmNs0eUeoWBrldxAMbUvsVhNpOBqlpsZkMbqqDbdqS3u3raz02ja2p/I/vjPA1UJ8nXB3fMGbCzH+z/f6cNtJlr99Lcf3JrsoNbV1fTQdlRvzMS5MJTaYlw3YaoKdaM93oaZzZ9lcnZvlKlwtxHlzLkx9bgfVPDD671b+o6mSI8N1Dgw0uLMc4cWJNL0ph53dFnOVcMe9Pp3klZspDDWgWDd4fTqBpsBY3sLzBcWawULN4B+uZZksRrG9rddOAnMVk8WGHpbSBRRKBs9fz/D5V3r5xrXs6k2TUC8b1G0VVQnTk5PtxMhz53q5OJXEWTNWPuUymLWREuaqBrNlk+vzcb5+JbftUe6K+ozmLKQUXJhK8mev9GJoAb4UvDzZxV9f6Oa16SSaKjk40OCBnTVemOjitankun7Wlb8jesDPPzzLB48v8NJEmk9+eZT+LpuDA6GolwjmqwaTxSiZmIuqwELVIGr67OtrrJacJXB5JhEe/fbHrpZf1uwaIUILm4177Opp0t/l4PqCQtlkailCua0dVSXMOxqaZDBjs7PbIhV1adgaM2WT6WWTiqUhpUBRJIEU5JMOu3qapKPeqh0vNTXO30zhy7BCLFZOWludCKAr5jHW0yQbd6lYOpMLUfYP1MklXGYrJpPFKMt1nZ6Uy4dPzPOxx2f4D18d4TMvDLz9YXfbsc/fyKCrksG0jRChfbm5GCVmBGQTLn4gSEZ88imHyWIULwgl1eWZBKM9LQIpsFyFbNzlvoE69w006E56tFwFx1O4b6DBrp4W5aaGqUmqLY3bS1GEEhb1FmsG/WmHh8cqjPVauL5guhThzYUoEwsxLFdhR85mR86m6Sg4vsKj42XqLZXeLgfbC+Ve3VHJxlx0TRI1AkpNncNDdQ4O1dnZ3cJQAxxPoTflMJC2mVyMUrNUertcbi5G6Yp5FMomC1UDXZXEzTA8H+9tbrljtyX2hYk0Y/kmv/HkNOmYx8O7Kyw3dAbSNg/vrpCJeQznbE7tqVCs6ZzaU+HocJ3p5Qg/89A8TUdltmwylrd4/9Eij+2tkE86DHQ5XC3E+dADC5zaU2F62eSxvWWOjdYwdcme3iaHh+pcm43zS48UeGC0xsHBOj1Jl5myyXLDIJdweWJ/ifcdXcQPBLNlE9tV+K2nb3N9NsEje8oMZh0atsrBwQb/8liRTMzj+GiNG3MxPnR8gcPDdY4M1+hOulQtjbF8k9N7ykwuRulPOzz7aIFrhQQffnABy1GIGQGjOYtcIpRxgxmHE6ObE7u1ASQUwsmoz4HBBgCndlfY02sxlLXZ29tkR67FjmyLA4MNsnGPsbzF/v4mXVGPQ4N1+lIOuhqQibqM91kMZmziRsAvnpqlP+0w3tvk8HCdbMJlLG9xZrzMqd0VDgw0ODDYYCzf5KOPFZhajlC1NA4O1envclBEmNfd399krKfFfCUMOXU14PBwnXTMYyRnM5INI8ChjM1QxqbS1HjywDLjvU3uG2hgqJKuiM+Do1XG+5oMpB3G+5oYqsR2VcZ6LN5/f5EjQzVsT8FQA7qiXvgX276Suy2xtG2jpgbkkw4tV6HU0HC9zY3/ilYUa2zqCgIJcxWD87eSmHrAiR3VDaFhaHZa7Oy2iBs+e3qbKMD/fqmP569nuF6I4/kCQ5Ms1nUuTiUolE0e2VthONcK8wftvtYOv5JXCCQs1sJbOMhwvIqlUbHCAukKXF8wUzE5dzPFRx4pMF2KML0cYWIhxuVCguuzcWbL5rbybmtiVyYpwfMVZkomqhImq1cuL+hqgKYGmw6w8tzQ5KoWVZXwboHfrn114vZShKajsqunhR8I6i0NP4DuhMNYT5PTe8uMdrfQ1YCKpfEP17J8/uU8wxmLZ08XUFVJIMO8r9YOXSUhiYNpm0fHK7w00cWFO0ncQHBkuMbOHovLhQSXZxIEgUBVQsJbrsL52yl0BV6dSlKsGdwpmVwtJLg+F2euYmzYPGuxjlgJyECgKOGNlJC0dhIjEmC0c6pNV0FRwnBvd97CskOntaJlJaAqAQcGGxwerpFJuAgBI9kWj42XKNZ0vnUj066GhgXDQAqmliNcmYlTrOtUbY3Xp5PMVSN88icn+eEDy9RtlTvLJg1bIxNzOThY58BgA00NF9EPBGVL4/T4Mnt7mwQSbFcQAK9PJ/jVPxnnE1/aRamh4wWCv7uc4+N/upff/8YQk8UoCOhJOpwcq7AzZ1G3NJwgVBOOLwjatxtdXyAE6FqAROJtsknWOS8JjORa3D9cx9Qkl2fiLDd0VAWqtsoLb6T52pUcl2cS1G0V0c7Uf+1KjmuzCWKGT7FmcGEqiR8oOL6gamks1Q2KNYO5isnV2QSfP9fLTClCd9Jjqa5x/lYXZUtjYj7GlUKC28sR3piPc/5mivO3UriB4K1ijC++mudyIUHLVdDUMBuWS7pcK8R57lwv0yWTuYqJrkomilG+eSPDW8UYri+Yq4Tzsj0FRLhxrs/GeWshRtMOIzpDC6+HeoHCUkNntmLScFRenuxivhreK6Dte3bkWjx5YJnhrM1nXupnuhR5m9VOHUs7K/RrPzTNY3tL/OWreT79nQFcV0GKsB5Ut9XwwoYREDV8AgmWo2J7CgnTR1EktZZKKuKjKhLbU/B8ga5KDDXADRQaTii30lEPXQ2otkLHI2UYnRntxEm1pWGoAcmIDxIajorthXdzVUUSMQKiemiK6raK4yvEDZ+oHhAATUfB9RRMPbx7VbW0sOwuoCvq4QWClqvgB+Gd2KjhkzR9/LZM9HxBMupTb6k47ds1qghLRx84scCHHpznxnycj312nFpHmLuB2Jjhc3pvmZ96cJ7d+WZouNu3QO4htN99qfC+2p3lCH/8wgAvTnStu/zMZsQCZOIuBwcbnNxVYV9/g5gRvOMw+/93SAlVS2NiIcq5mynO30zRdDcmhzYllnZ42510GM7YdEXDXOQ9hOawbGnMlg0W68aWtb4tib2HHwyb030PPzDuEftPhP8LsulgXGBOb4EAAAAASUVORK5CYII=" alt="McCoy's Building Supply">
+  <div><h1>WEX Fuel Card Bill Summary</h1>
+  <p>Billing period __PERIOD_LABEL__ · <span id="meta"></span></p></div>
+</div></header>
+<div class="wrap">
+
+<div class="kpis" id="kpis"></div>
+
+<section>
+  <div class="card">
+    <h2>Downloads for accounting</h2>
+    <div class="dl">
+      <button class="primary" onclick="dlSummary()">Accounting summary · Location × GL (CSV)</button>
+      <button onclick="dlPivot()">Location by GL, one row per location (CSV)</button>
+      <button onclick="dlDetail()">Transaction detail with coding (CSV)</button>
+    </div>
+    <p class="muted" style="margin:10px 0 0">Every download includes all coded charges, including the WEX overnight fee, and totals to <b id="dlTotal"></b>, which matches the WEX invoice.</p>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Spend by region and GL code</h2>
+    <div class="legend" id="legend"></div>
+    <div id="chart"><div class="tip" id="tip"></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Company → Region → Location</h2>
+    <div class="toolbar">
+      <input type="search" id="q" placeholder="Filter locations (e.g. Pharr, 355, Region 4)">
+      <button onclick="toggleAll(true)">Expand all</button>
+      <button onclick="toggleAll(false)">Collapse all</button>
+    </div>
+    <div class="scroll">
+      <table id="roll">
+        <thead><tr><th>Company / Region / Location</th><th>6604 Truck Fuel</th><th>6644 Car Fuel</th><th>6645 Car Repair &amp; Tires</th><th>6711 Overnight Shipping</th><th>Total</th><th>Gallons</th><th>Trans.</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="grid2">
+  <div class="card">
+    <h2>Reconciliation to WEX bill</h2>
+    <table class="recon" id="recon"></table>
+  </div>
+  <div class="card">
+    <h2>Coding rules applied</h2>
+    <ul class="rules">
+      <li>Units on the roster with asset class <b>Truck</b> → <code>6604 Truck Fuel</code>.</li>
+      <li>Units on the roster with asset class <b>LD Vehicle</b> → <code>6644 Car Fuel</code>.</li>
+      <li><b>Maintenance</b> (service-vendor transactions such as oil changes, parts, wipers, repairs, tires, and their tax/discount lines) → <code>6645 Car Repair &amp; Tires</code>.</li>
+      <li><b>DEF</b> → <code>6604 Truck Fuel</code>.</li>
+      <li><b>Small items</b> (additive, merchandise, discounts) follow the unit's asset class.</li>
+      <li><b>Fallback by fuel type</b> (generic cards and anything the roster doesn't cover): diesel/DEF → <code>6604</code>; gasoline → <code>6644</code>.</li>
+      <li><b>Location:</b> roster units bill to the current roster's Billing Location, even when the WEX card sits in another account; units not on the roster and generic cards bill to the WEX card account.</li>
+      <li><b>Units not on the roster</b> are leaving the fleet. They bill to the WEX card location and are coded by unit number: 59xxxx/60xxxx → 6644, 69xxxx/74xxxx/75xxxx → 6604.</li>
+      <li><b>WEX overnight delivery fee</b> → 735 Fleet, <code>6711 Overnight Shipping</code>.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="card">
+    <h2>Review items <span class="flag" id="flagCount"></span></h2>
+    <p class="muted" style="margin-top:-4px">These lines are coded and included in the totals above. They're listed so fleet and accounting can confirm them.</p>
+    <div class="scroll" style="max-height:420px">
+      <table id="flags"><thead><tr><th>Type</th><th>Unit / Card</th><th style="text-align:left">Detail</th><th>Amount</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<footer>Sources: WEX billing file (__SRC_WEX__) and Daily Fleet Asset Report (__SRC_ROSTER__). Generated __GENERATED__.</footer>
+</div>
+
+<script>
+const DATA = __DATA__;
+const GLS = [
+  {code:'6604', name:'Truck Fuel', v:'--s1'},
+  {code:'6644', name:'Car Fuel', v:'--s2'},
+  {code:'6645', name:'Car Repair & Tires', v:'--s3'},
+  {code:'6711', name:'Overnight Shipping', v:'--s4'}];
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const $ = (s,el=document) => el.querySelector(s);
+const usd = n => n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const usd0 = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const num = (n,d=0) => n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const S = DATA.summary;
+const sum = (rows,f) => rows.reduce((a,r)=>a+f(r),0);
+const total = sum(S,r=>r.Amount);
+
+// ---- meta + KPIs
+$('#meta').textContent = `${num(DATA.tx_count)} transactions · ${num(DATA.units)} units/cards · file created ${DATA.created}`;
+$('#dlTotal').textContent = usd(total);
+let k = `<div class="card kpi"><div class="label">WEX invoice total</div><div class="val">${usd0(DATA.invoice_total)}</div>
+  <div class="sub">${num(sum(S,r=>r.Gallons))} gallons</div></div>`;
+for (const g of GLS){
+  const rows=S.filter(r=>r.GL===g.code), a=sum(rows,r=>r.Amount), gal=sum(rows,r=>r.Gallons);
+  k += `<div class="card kpi"><div class="label"><i class="sw" style="background:var(${g.v})"></i>${g.code} ${esc(g.name)}</div>
+    <div class="val">${usd0(a)}</div><div class="sub">${(a/total*100).toFixed(1)}% of coded spend${gal?` · ${num(gal)} gal`:''}</div></div>`;
+}
+$('#kpis').innerHTML = k;
+
+// ---- rollup structure
+const regions = {};
+for (const r of S){
+  const R = regions[r.Region] ??= {name:r.Region, locs:{}};
+  const L = R.locs[r.LocDisp] ??= {code:r.LocDisp, name:r.LocName, gl:{}, gal:0, n:0};
+  L.gl[r.GL] = (L.gl[r.GL]||0) + r.Amount; L.gal += r.Gallons; L.n += r.Transactions;
+}
+const agg = locs => { const o={gl:{},gal:0,n:0}; for(const L of locs){ for(const g in L.gl) o.gl[g]=(o.gl[g]||0)+L.gl[g]; o.gal+=L.gal; o.n+=L.n;} return o; };
+const regionOrder = Object.keys(regions).sort((a,b)=>{
+  const ra=/^Region/.test(a), rb=/^Region/.test(b); return ra!==rb ? (ra?-1:1) : a.localeCompare(b);});
+const locSort = (a,b)=> { const na=parseInt(a.code), nb=parseInt(b.code); return (isNaN(na)||isNaN(nb)) ? a.code.localeCompare(b.code) : (na-nb || a.code.localeCompare(b.code)); };
+
+function cells(o){
+  const t = sum(GLS,g=>o.gl[g.code]||0);
+  return GLS.map(g=>{const v=o.gl[g.code]||0; return `<td class="${v?'':'z'}">${v?usd(v):'—'}</td>`}).join('')
+    + `<td><b>${usd(t)}</b></td><td>${num(o.gal,1)}</td><td>${num(o.n)}</td>`;
+}
+function renderRoll(){
+  const tb = $('#roll tbody'); let h='';
+  const all = agg(regionOrder.flatMap(r=>Object.values(regions[r].locs)));
+  h += `<tr class="company"><td>McCoy Corporation — Company total</td>${cells(all)}</tr>`;
+  regionOrder.forEach((rn,i)=>{
+    const locs = Object.values(regions[rn].locs).sort(locSort);
+    h += `<tr class="region" data-r="${i}"><td>${esc(rn)} <span class="muted" style="font-weight:400">(${locs.length})</span></td>${cells(agg(locs))}</tr>`;
+    for (const L of locs) h += `<tr class="loc" data-r="${i}" data-k="${esc((L.code+' '+L.name+' '+rn).toLowerCase())}"><td>${esc(L.code)} · ${esc(L.name)}</td>${cells(L)}</tr>`;
+  });
+  tb.innerHTML = h;
+  tb.querySelectorAll('tr.region').forEach(tr=>tr.addEventListener('click',()=>{
+    const open = !tr.classList.contains('open'); tr.classList.toggle('open',open);
+    tb.querySelectorAll(`tr.loc[data-r="${tr.dataset.r}"]`).forEach(l=>l.classList.toggle('show',open));
+  }));
+}
+function toggleAll(open){
+  document.querySelectorAll('#roll tr.region').forEach(t=>t.classList.toggle('open',open));
+  document.querySelectorAll('#roll tr.loc').forEach(t=>t.classList.toggle('show',open));
+}
+$('#q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  if(!q){ toggleAll(false); document.querySelectorAll('#roll tr.region').forEach(t=>t.style.display=''); return; }
+  document.querySelectorAll('#roll tr.region').forEach(t=>{
+    const ls=[...document.querySelectorAll(`#roll tr.loc[data-r="${t.dataset.r}"]`)];
+    let any=false; ls.forEach(l=>{const m=l.dataset.k.includes(q); l.classList.toggle('show',m); any=any||m;});
+    t.style.display = any?'':'none'; t.classList.toggle('open',any);
+  });
+});
+renderRoll();
+
+// ---- chart: horizontal stacked bars by region
+function renderChart(){
+  const host=$('#chart'), tip=$('#tip');
+  host.querySelector('svg')?.remove();
+  $('#legend').innerHTML = GLS.map(g=>`<span><i class="sw" style="background:var(${g.v})"></i>${g.code} ${esc(g.name)}</span>`).join('');
+  const rows = regionOrder.map(rn=>({name:rn, ...agg(Object.values(regions[rn].locs))}));
+  rows.forEach(r=>r.t=sum(GLS,g=>r.gl[g.code]||0));
+  const W=Math.max(host.clientWidth,320), rowH=30, padL=110, padR=86, top=6, H=top+rows.length*rowH+26;
+  const max=Math.max(...rows.map(r=>r.t)); const step = max>80000?20000:10000; const niceMax=Math.ceil(max/step)*step;
+  const x=v=>padL+(W-padL-padR)*v/niceMax;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Stacked bar chart of WEX spend by region and GL code">`;
+  for(let v=0; v<=niceMax; v+=step){
+    s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${H-22}" stroke="${css('--grid')}" />`;
+    s+=`<text x="${x(v)}" y="${H-6}" font-size="11" text-anchor="middle" fill="${css('--text-secondary')}">${v?'$'+(v/1000)+'k':'$0'}</text>`;
+  }
+  rows.forEach((r,i)=>{
+    const y=top+i*rowH+7, h=rowH-14; let cx=x(0);
+    s+=`<text x="${padL-10}" y="${y+h/2+4}" font-size="12" text-anchor="end" fill="${css('--text-primary')}">${esc(r.name)}</text>`;
+    const segs=GLS.filter(g=>r.gl[g.code]>0);
+    segs.forEach((g,j)=>{
+      const w=x(r.gl[g.code])-x(0); const last=j===segs.length-1;
+      const gap = last?0:2; const ww=Math.max(w-gap,0.5);
+      if(last){ const rr=Math.min(4,ww/2);
+        s+=`<path d="M${cx},${y} h${ww-rr} a${rr},${rr} 0 0 1 ${rr},${rr} v${h-2*rr} a${rr},${rr} 0 0 1 -${rr},${rr} h-${ww-rr} z" fill="${css(g.v)}"/>`;
+      } else s+=`<rect x="${cx}" y="${y}" width="${ww}" height="${h}" fill="${css(g.v)}"/>`;
+      cx+=w;
+    });
+    s+=`<text x="${x(r.t)+8}" y="${y+h/2+4}" font-size="12" fill="${css('--text-secondary')}">${usd0(r.t)}</text>`;
+    s+=`<rect class="hit" data-i="${i}" x="0" y="${top+i*rowH}" width="${W}" height="${rowH}" fill="transparent"/>`;
+  });
+  s+='</svg>';
+  host.insertAdjacentHTML('beforeend',s);
+  host.querySelectorAll('.hit').forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=rows[+el.dataset.i], b=host.getBoundingClientRect();
+      tip.innerHTML=`<b>${esc(r.name)}</b>`+GLS.map(g=>`<div class="r"><span><i class="sw" style="background:var(${g.v})"></i>${g.code}</span><span>${usd(r.gl[g.code]||0)}</span></div>`).join('')
+        +`<div class="r" style="border-top:1px solid var(--border);margin-top:4px;padding-top:4px"><span>Total</span><span><b>${usd(r.t)}</b></span></div>`;
+      tip.style.display='block';
+      let lx=e.clientX-b.left+14; if(lx+210>b.width) lx=e.clientX-b.left-214;
+      tip.style.left=lx+'px'; tip.style.top=(e.clientY-b.top+10)+'px';
+      el.setAttribute('fill', css('--row-hover')); el.setAttribute('fill-opacity','.0');
+    });
+    el.addEventListener('mouseleave',()=>{tip.style.display='none';});
+  });
+}
+renderChart();
+let rt; addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(renderChart,120)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',renderChart);
+
+// ---- reconciliation
+const byGL = GLS.map(g=>[`${g.code} ${g.name}`, sum(S.filter(r=>r.GL===g.code),r=>r.Amount)]);
+$('#recon').innerHTML = byGL.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${usd(v)}</td></tr>`).join('')
+  + `<tr class="tot"><td>Total coded</td><td>${usd(total)}</td></tr>`
+  + `<tr><td>WEX invoice total (file trailer)</td><td>${usd(DATA.invoice_total)}</td></tr>`
+  + `<tr><td>Difference</td><td>${usd(Math.abs(Math.round((total-DATA.invoice_total)*100)/100))}</td></tr>`
+  + `<tr><td class="muted">ACH payments in period</td><td class="muted">${usd(DATA.payments)}</td></tr>`;
+
+// ---- flags
+$('#flagCount').textContent = DATA.flags.length + ' items';
+$('#flags tbody').innerHTML = DATA.flags.map(f=>`<tr><td>${esc(f.type)}</td><td>${esc(f.unit)}</td><td style="text-align:left;white-space:normal">${esc(f.detail)}</td><td>${usd(f.amount)}</td></tr>`).join('');
+
+// ---- CSV downloads
+function csv(rows){ return rows.map(r=>r.map(v=>{v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n'); }
+function save(name, rows){
+  const blob=new Blob(['﻿'+csv(rows)],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+}
+const tag = DATA.file_tag;
+function dlSummary(){
+  const rows=[['Region','Location Code','Location Name','GL Code','GL Description','GL Account','Transactions','Gallons','Amount']];
+  for(const rn of regionOrder) for(const r of S.filter(x=>x.Region===rn).sort((a,b)=>locSort({code:a.LocDisp},{code:b.LocDisp})||a.GL.localeCompare(b.GL)))
+    rows.push([r.Region,r.LocDisp,r.LocName,r.GL,r.GLDesc,`${r.GL} ${r.GLDesc}`,r.Transactions,r.Gallons.toFixed(3),r.Amount.toFixed(2)]);
+  rows.push(['','','TOTAL','','','',sum(S,r=>r.Transactions),sum(S,r=>r.Gallons).toFixed(3),total.toFixed(2)]);
+  save(`WEX_${tag}_Accounting_Summary_Location_GL.csv`, rows);
+}
+function dlPivot(){
+  const rows=[['Region','Location Code','Location Name',...GLS.map(g=>g.code+' '+g.name),'Total']];
+  for(const rn of regionOrder) for(const L of Object.values(regions[rn].locs).sort(locSort)){
+    const v=GLS.map(g=>L.gl[g.code]||0); rows.push([rn,L.code,L.name,...v.map(n=>n.toFixed(2)),sum(v,n=>n).toFixed(2)]);
+  }
+  rows.push(['','','TOTAL',...GLS.map(g=>sum(S.filter(r=>r.GL===g.code),r=>r.Amount).toFixed(2)),total.toFixed(2)]);
+  save(`WEX_${tag}_Location_by_GL.csv`, rows);
+}
+function dlDetail(){
+  const cols=['TranDate','AcctName','ComVehNum','Class','Basis','Region','LocDisp','LocName','GL','GLDesc','DriverLName','DriverFName','SiteName','SiteCity','SiteState','ProductName','ProductDesc','UnitOfMeasure','QtyPurchased','NetTotal'];
+  const head=['Date','WEX Card Account','Unit','Asset Class','Coding Basis','Region','Location Code','Location Name','GL Code','GL Description','Driver Last','Driver First','Site','City','State','Product','Product Description','UOM','Qty','Amount'];
+  save(`WEX_${tag}_Transaction_Detail.csv`, [head, ...DATA.detail.map(d=>cols.map(c=>d[c]))]);
+}
+</script>
+</body>
+</html>

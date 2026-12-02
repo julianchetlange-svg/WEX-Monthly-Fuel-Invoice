@@ -1,0 +1,5 @@
+# Raw source files stay out of the repo
+*.xls
+*.xlsx
+data.json
+__pycache__/
