@@ -1,0 +1,201 @@
+﻿Region,Location Code,Location Name,GL Code,GL Description,GL Account,Transactions,Gallons,Amount
+Region 01,032,Palestine,6604,Truck Fuel,6604 Truck Fuel,23,791.260,4670.54
+Region 01,032,Palestine,6644,Car Fuel,6644 Car Fuel,4,63.638,217.76
+Region 01,034,Bryan,6604,Truck Fuel,6604 Truck Fuel,74,2293.988,12866.76
+Region 01,036,Lufkin,6604,Truck Fuel,6604 Truck Fuel,26,1078.080,6775.24
+Region 01,036,Lufkin,6644,Car Fuel,6644 Car Fuel,6,107.834,441.68
+Region 01,039,Longview,6604,Truck Fuel,6604 Truck Fuel,74,2867.293,15863.00
+Region 01,039,Longview,6644,Car Fuel,6644 Car Fuel,4,83.566,264.52
+Region 01,043,Huntsville,6604,Truck Fuel,6604 Truck Fuel,43,1688.003,9131.42
+Region 01,043,Huntsville,6644,Car Fuel,6644 Car Fuel,6,148.384,495.27
+Region 01,049,Tyler,6604,Truck Fuel,6604 Truck Fuel,37,1669.534,8951.11
+Region 01,049,Tyler,6644,Car Fuel,6644 Car Fuel,6,103.204,346.07
+Region 01,060,Brenham,6604,Truck Fuel,6604 Truck Fuel,17,602.889,3370.72
+Region 01,060,Brenham,6644,Car Fuel,6644 Car Fuel,3,58.831,196.72
+Region 01,060,Brenham,6645,Car Repair & Tires,6645 Car Repair & Tires,7,0.000,366.72
+Region 01,061,Mt. Pleasant,6604,Truck Fuel,6604 Truck Fuel,34,1098.553,6073.42
+Region 01,061,Mt. Pleasant,6644,Car Fuel,6644 Car Fuel,2,43.530,149.00
+Region 01,071,Nacogdoches,6604,Truck Fuel,6604 Truck Fuel,38,1039.253,6177.79
+Region 01,071,Nacogdoches,6644,Car Fuel,6644 Car Fuel,6,104.045,357.10
+Region 01,072,Paris,6604,Truck Fuel,6604 Truck Fuel,29,841.622,4915.14
+Region 01,072,Paris,6644,Car Fuel,6644 Car Fuel,3,62.567,213.95
+Region 01,761,Region 1,6604,Truck Fuel,6604 Truck Fuel,29,1000.914,5640.08
+Region 01,761,Region 1,6644,Car Fuel,6644 Car Fuel,12,218.340,744.27
+Region 02,007,Brownwood,6604,Truck Fuel,6604 Truck Fuel,29,987.122,5472.01
+Region 02,007,Brownwood,6644,Car Fuel,6644 Car Fuel,3,57.254,178.07
+Region 02,008,Stephenville,6604,Truck Fuel,6604 Truck Fuel,54,1623.699,9273.64
+Region 02,008,Stephenville,6644,Car Fuel,6644 Car Fuel,6,107.551,360.36
+Region 02,018,Abilene,6604,Truck Fuel,6604 Truck Fuel,46,1456.877,7911.12
+Region 02,018,Abilene,6644,Car Fuel,6644 Car Fuel,4,99.802,344.71
+Region 02,047,Waco,6604,Truck Fuel,6604 Truck Fuel,15,569.466,3032.94
+Region 02,047,Waco,6644,Car Fuel,6644 Car Fuel,8,112.715,394.00
+Region 02,052,Cleburne,6604,Truck Fuel,6604 Truck Fuel,28,1271.695,6907.88
+Region 02,052,Cleburne,6644,Car Fuel,6644 Car Fuel,8,184.194,563.20
+Region 02,063,Gainesville,6604,Truck Fuel,6604 Truck Fuel,39,1312.161,7185.45
+Region 02,063,Gainesville,6644,Car Fuel,6644 Car Fuel,6,93.328,352.54
+Region 02,063,Gainesville,6645,Car Repair & Tires,6645 Car Repair & Tires,5,0.000,345.97
+Region 02,067,Terrell,6604,Truck Fuel,6604 Truck Fuel,45,1370.638,7451.08
+Region 02,067,Terrell,6644,Car Fuel,6644 Car Fuel,17,266.464,853.00
+Region 02,082,Ardmore,6604,Truck Fuel,6604 Truck Fuel,6,247.166,1348.20
+Region 02,082,Ardmore,6644,Car Fuel,6644 Car Fuel,2,52.267,161.42
+Region 02,083,Duncan,6604,Truck Fuel,6604 Truck Fuel,20,596.275,3386.63
+Region 02,083,Duncan,6644,Car Fuel,6644 Car Fuel,11,129.713,542.39
+Region 02,090,Okmulgee,6604,Truck Fuel,6604 Truck Fuel,11,267.083,1520.69
+Region 02,090,Okmulgee,6644,Car Fuel,6644 Car Fuel,5,85.373,265.10
+Region 02,115,Midlothian,6604,Truck Fuel,6604 Truck Fuel,40,1863.646,10209.10
+Region 02,115,Midlothian,6644,Car Fuel,6644 Car Fuel,6,131.067,433.91
+Region 02,762,Region 2,6604,Truck Fuel,6604 Truck Fuel,14,660.382,3557.46
+Region 02,762,Region 2,6644,Car Fuel,6644 Car Fuel,7,136.029,441.04
+Region 03,001,Galveston,6604,Truck Fuel,6604 Truck Fuel,15,747.566,4495.31
+Region 03,001,Galveston,6644,Car Fuel,6644 Car Fuel,3,77.162,286.33
+Region 03,004,League City,6604,Truck Fuel,6604 Truck Fuel,15,525.164,2803.57
+Region 03,004,League City,6644,Car Fuel,6644 Car Fuel,2,31.590,100.51
+Region 03,024,Pasadena,6604,Truck Fuel,6604 Truck Fuel,32,1079.941,5947.01
+Region 03,024,Pasadena,6644,Car Fuel,6644 Car Fuel,1,26.958,91.63
+Region 03,028,Baytown,6604,Truck Fuel,6604 Truck Fuel,45,1459.783,8300.36
+Region 03,038,Rosenberg,6604,Truck Fuel,6604 Truck Fuel,33,1213.710,6538.44
+Region 03,038,Rosenberg,6644,Car Fuel,6644 Car Fuel,2,45.554,250.51
+Region 03,057,Tomball,6604,Truck Fuel,6604 Truck Fuel,21,1017.973,5602.24
+Region 03,098,Cleveland,6604,Truck Fuel,6604 Truck Fuel,32,1283.530,6812.98
+Region 03,098,Cleveland,6644,Car Fuel,6644 Car Fuel,1,27.137,81.38
+Region 03,112,Dayton,6604,Truck Fuel,6604 Truck Fuel,38,1336.405,7687.37
+Region 03,112,Dayton,6644,Car Fuel,6644 Car Fuel,6,98.203,338.07
+Region 03,113,Montgomery,6604,Truck Fuel,6604 Truck Fuel,30,1049.887,5618.67
+Region 03,113,Montgomery,6644,Car Fuel,6644 Car Fuel,2,56.892,232.87
+Region 03,114,Alvin,6604,Truck Fuel,6604 Truck Fuel,25,1408.202,7760.10
+Region 03,114,Alvin,6644,Car Fuel,6644 Car Fuel,2,32.272,116.13
+Region 03,121,New Caney,6604,Truck Fuel,6604 Truck Fuel,26,1050.642,5687.44
+Region 03,121,New Caney,6644,Car Fuel,6644 Car Fuel,1,25.109,87.86
+Region 03,763,Region 3,6604,Truck Fuel,6604 Truck Fuel,8,351.436,1940.79
+Region 03,763,Region 3,6644,Car Fuel,6644 Car Fuel,8,232.975,780.05
+Region 04,003,Brazoria,6604,Truck Fuel,6604 Truck Fuel,28,1005.465,5584.83
+Region 04,003,Brazoria,6644,Car Fuel,6644 Car Fuel,1,19.175,71.89
+Region 04,013,Richwood,6604,Truck Fuel,6604 Truck Fuel,27,919.393,4836.02
+Region 04,013,Richwood,6644,Car Fuel,6644 Car Fuel,2,37.021,121.46
+Region 04,017,N Corpus Christi,6604,Truck Fuel,6604 Truck Fuel,24,977.909,5139.21
+Region 04,017,N Corpus Christi,6644,Car Fuel,6644 Car Fuel,3,75.966,251.54
+Region 04,020,Victoria,6604,Truck Fuel,6604 Truck Fuel,20,723.397,4028.79
+Region 04,020,Victoria,6644,Car Fuel,6644 Car Fuel,2,49.374,154.33
+Region 04,029,S Corpus Christi,6604,Truck Fuel,6604 Truck Fuel,23,639.317,3210.77
+Region 04,040,Beeville,6604,Truck Fuel,6604 Truck Fuel,13,452.868,2335.91
+Region 04,040,Beeville,6644,Car Fuel,6644 Car Fuel,2,32.679,110.62
+Region 04,058,Gonzales,6604,Truck Fuel,6604 Truck Fuel,10,470.638,2458.95
+Region 04,058,Gonzales,6644,Car Fuel,6644 Car Fuel,6,117.531,362.59
+Region 04,066,Alice,6604,Truck Fuel,6604 Truck Fuel,29,1149.354,6027.02
+Region 04,066,Alice,6644,Car Fuel,6644 Car Fuel,2,37.045,121.66
+Region 04,096,El Campo,6604,Truck Fuel,6604 Truck Fuel,20,961.921,4981.41
+Region 04,096,El Campo,6644,Car Fuel,6644 Car Fuel,1,24.916,94.66
+Region 04,109,Aransas Pass,6604,Truck Fuel,6604 Truck Fuel,14,600.966,3049.89
+Region 04,109,Aransas Pass,6644,Car Fuel,6644 Car Fuel,4,103.463,336.43
+Region 04,116,Bay City,6604,Truck Fuel,6604 Truck Fuel,26,857.630,4773.35
+Region 04,116,Bay City,6644,Car Fuel,6644 Car Fuel,2,41.235,128.14
+Region 04,764,Region 4,6604,Truck Fuel,6604 Truck Fuel,6,176.651,972.55
+Region 04,764,Region 4,6644,Car Fuel,6644 Car Fuel,11,125.325,421.88
+Region 05,015,Harlingen,6604,Truck Fuel,6604 Truck Fuel,10,345.771,2096.89
+Region 05,015,Harlingen,6644,Car Fuel,6644 Car Fuel,3,63.246,206.75
+Region 05,033,Pharr,6604,Truck Fuel,6604 Truck Fuel,14,376.838,1982.53
+Region 05,033,Pharr,6644,Car Fuel,6644 Car Fuel,2,45.495,149.83
+Region 05,037,Brownsville,6604,Truck Fuel,6604 Truck Fuel,13,365.395,1896.76
+Region 05,041,Laredo,6604,Truck Fuel,6604 Truck Fuel,10,547.746,2984.83
+Region 05,041,Laredo,6644,Car Fuel,6644 Car Fuel,1,25.519,89.29
+Region 05,088,Del Rio,6604,Truck Fuel,6604 Truck Fuel,5,159.255,846.20
+Region 05,088,Del Rio,6644,Car Fuel,6644 Car Fuel,2,39.319,124.72
+Region 05,089,Mission,6604,Truck Fuel,6604 Truck Fuel,8,251.565,1384.54
+Region 05,089,Mission,6644,Car Fuel,6644 Car Fuel,2,52.012,172.22
+Region 05,093,Weslaco,6604,Truck Fuel,6604 Truck Fuel,15,493.705,2757.81
+Region 05,093,Weslaco,6644,Car Fuel,6644 Car Fuel,2,40.577,163.07
+Region 05,097,Eagle Pass,6604,Truck Fuel,6604 Truck Fuel,11,410.268,2379.44
+Region 05,097,Eagle Pass,6644,Car Fuel,6644 Car Fuel,2,51.695,176.68
+Region 05,100,Edinburg,6604,Truck Fuel,6604 Truck Fuel,7,285.778,1487.76
+Region 05,100,Edinburg,6644,Car Fuel,6644 Car Fuel,1,18.898,61.02
+Region 05,103,San Benito,6604,Truck Fuel,6604 Truck Fuel,8,291.672,1576.43
+Region 05,103,San Benito,6644,Car Fuel,6644 Car Fuel,1,31.427,92.05
+Region 05,108,Rio Grande City,6604,Truck Fuel,6604 Truck Fuel,9,308.740,1605.39
+Region 05,108,Rio Grande City,6644,Car Fuel,6644 Car Fuel,4,102.332,335.69
+Region 05,355,Pharr Reload,6604,Truck Fuel,6604 Truck Fuel,28,1391.752,7929.53
+Region 05,355CD,Pharr Central Delivery,6604,Truck Fuel,6604 Truck Fuel,73,2498.519,14542.39
+Region 05,355CD,Pharr Central Delivery,6644,Car Fuel,6644 Car Fuel,5,131.689,434.62
+Region 05,765,Region 5,6604,Truck Fuel,6604 Truck Fuel,6,139.061,785.23
+Region 06,019,Midland,6604,Truck Fuel,6604 Truck Fuel,33,1070.340,5894.18
+Region 06,019,Midland,6644,Car Fuel,6644 Car Fuel,3,80.297,276.63
+Region 06,030,San Angelo,6604,Truck Fuel,6604 Truck Fuel,34,1003.725,5657.93
+Region 06,030,San Angelo,6644,Car Fuel,6644 Car Fuel,4,91.399,304.91
+Region 06,035,Odessa,6604,Truck Fuel,6604 Truck Fuel,19,911.221,5318.88
+Region 06,035,Odessa,6644,Car Fuel,6644 Car Fuel,1,30.191,95.98
+Region 06,042,Las Cruces,6604,Truck Fuel,6604 Truck Fuel,16,640.817,3641.86
+Region 06,042,Las Cruces,6644,Car Fuel,6644 Car Fuel,5,138.895,606.18
+Region 06,075,El Paso,6604,Truck Fuel,6604 Truck Fuel,15,607.844,3427.93
+Region 06,075,El Paso,6644,Car Fuel,6644 Car Fuel,1,30.065,141.88
+Region 06,084,Hobbs,6604,Truck Fuel,6604 Truck Fuel,8,359.735,2038.48
+Region 06,084,Hobbs,6644,Car Fuel,6644 Car Fuel,1,30.461,109.02
+Region 06,085,Roswell,6604,Truck Fuel,6604 Truck Fuel,15,296.663,1686.21
+Region 06,085,Roswell,6644,Car Fuel,6644 Car Fuel,1,13.555,45.80
+Region 06,086,Alpine,6604,Truck Fuel,6604 Truck Fuel,26,851.997,5223.63
+Region 06,086,Alpine,6644,Car Fuel,6644 Car Fuel,2,42.885,172.09
+Region 06,087,Fort Stockton,6604,Truck Fuel,6604 Truck Fuel,22,626.263,3886.65
+Region 06,091,Carlsbad,6604,Truck Fuel,6604 Truck Fuel,15,651.799,3768.13
+Region 06,091,Carlsbad,6644,Car Fuel,6644 Car Fuel,1,29.646,115.00
+Region 06,119,Lubbock,6604,Truck Fuel,6604 Truck Fuel,46,1837.715,10370.24
+Region 06,119,Lubbock,6644,Car Fuel,6644 Car Fuel,3,79.181,275.76
+Region 06,766,Region 6,6644,Car Fuel,6644 Car Fuel,13,204.807,706.79
+Region 07,012,Weimar,6604,Truck Fuel,6604 Truck Fuel,18,762.384,4211.16
+Region 07,012,Weimar,6644,Car Fuel,6644 Car Fuel,3,75.017,253.54
+Region 07,016,New Braunfels,6604,Truck Fuel,6604 Truck Fuel,54,1630.909,9091.24
+Region 07,016,New Braunfels,6644,Car Fuel,6644 Car Fuel,3,50.369,162.92
+Region 07,025,NW San Antonio,6604,Truck Fuel,6604 Truck Fuel,37,1152.746,6272.53
+Region 07,025,NW San Antonio,6644,Car Fuel,6644 Car Fuel,2,53.559,185.32
+Region 07,027,SE San Antonio,6604,Truck Fuel,6604 Truck Fuel,10,196.293,1063.30
+Region 07,027,SE San Antonio,6644,Car Fuel,6644 Car Fuel,2,42.403,135.39
+Region 07,044,Kerrville,6604,Truck Fuel,6604 Truck Fuel,42,1196.474,6678.56
+Region 07,044,Kerrville,6644,Car Fuel,6644 Car Fuel,3,66.069,222.35
+Region 07,050,SC San Antonio,6604,Truck Fuel,6604 Truck Fuel,24,787.891,4154.74
+Region 07,050,SC San Antonio,6644,Car Fuel,6644 Car Fuel,3,73.131,260.36
+Region 07,070,San Marcos,6604,Truck Fuel,6604 Truck Fuel,40,1273.226,6979.28
+Region 07,070,San Marcos,6644,Car Fuel,6644 Car Fuel,4,77.870,264.05
+Region 07,101,Universal City,6604,Truck Fuel,6604 Truck Fuel,25,930.477,4986.92
+Region 07,101,Universal City,6644,Car Fuel,6644 Car Fuel,6,120.803,371.16
+Region 07,111,Floresville,6604,Truck Fuel,6604 Truck Fuel,36,1592.692,8392.06
+Region 07,111,Floresville,6644,Car Fuel,6644 Car Fuel,5,139.592,501.23
+Region 07,120,Lockhart,6604,Truck Fuel,6604 Truck Fuel,18,781.378,4358.76
+Region 07,120,Lockhart,6644,Car Fuel,6644 Car Fuel,1,24.093,91.53
+Region 07,387,NB Window Central Delivery,6644,Car Fuel,6644 Car Fuel,19,252.387,805.70
+Region 07,767,Region 7,6604,Truck Fuel,6604 Truck Fuel,23,965.215,5264.81
+Region 08,006,Bastrop,6604,Truck Fuel,6604 Truck Fuel,24,758.613,4182.71
+Region 08,006,Bastrop,6644,Car Fuel,6644 Car Fuel,2,56.047,187.59
+Region 08,010,Belton,6604,Truck Fuel,6604 Truck Fuel,31,1097.748,5710.71
+Region 08,010,Belton,6644,Car Fuel,6644 Car Fuel,15,191.283,621.07
+Region 08,011,South Austin,6604,Truck Fuel,6604 Truck Fuel,41,1403.276,7570.10
+Region 08,011,South Austin,6644,Car Fuel,6644 Car Fuel,6,129.059,438.16
+Region 08,053,Taylor,6604,Truck Fuel,6604 Truck Fuel,33,1094.704,6218.78
+Region 08,053,Taylor,6644,Car Fuel,6644 Car Fuel,5,141.268,434.67
+Region 08,053,Taylor,6645,Car Repair & Tires,6645 Car Repair & Tires,4,0.000,250.20
+Region 08,055,Georgetown,6604,Truck Fuel,6604 Truck Fuel,32,1340.693,7422.88
+Region 08,055,Georgetown,6644,Car Fuel,6644 Car Fuel,3,62.142,216.04
+Region 08,062,Austin Manchaca,6604,Truck Fuel,6604 Truck Fuel,34,1371.314,7849.88
+Region 08,062,Austin Manchaca,6644,Car Fuel,6644 Car Fuel,4,67.969,238.94
+Region 08,069,Austin 290 West,6604,Truck Fuel,6604 Truck Fuel,30,886.434,5090.40
+Region 08,069,Austin 290 West,6644,Car Fuel,6644 Car Fuel,1,28.120,84.33
+Region 08,074,Bee Cave,6604,Truck Fuel,6604 Truck Fuel,45,1370.807,7480.72
+Region 08,074,Bee Cave,6644,Car Fuel,6644 Car Fuel,7,157.533,563.80
+Region 08,117,Liberty Hill,6604,Truck Fuel,6604 Truck Fuel,42,1241.612,6703.93
+Region 08,117,Liberty Hill,6644,Car Fuel,6644 Car Fuel,9,160.905,526.58
+Region 08,117,Liberty Hill,6645,Car Repair & Tires,6645 Car Repair & Tires,2,0.000,981.44
+Region 08,118,Spicewood,6604,Truck Fuel,6604 Truck Fuel,30,1143.027,6290.42
+Region 08,118,Spicewood,6644,Car Fuel,6644 Car Fuel,4,99.992,345.82
+Region 08,768,Region 8,6604,Truck Fuel,6604 Truck Fuel,11,565.809,3248.75
+Distribution,353,Dayton Distribution,6604,Truck Fuel,6604 Truck Fuel,5,211.401,1251.42
+Distribution,353,Dayton Distribution,6644,Car Fuel,6644 Car Fuel,5,124.548,421.82
+Distribution,356,Midland Distribution Center,6604,Truck Fuel,6604 Truck Fuel,1,23.968,141.39
+Distribution,359,Burnet Reload,6604,Truck Fuel,6604 Truck Fuel,17,974.584,5541.33
+Headquarters,510,Information Services,6644,Car Fuel,6644 Car Fuel,5,72.410,247.29
+Headquarters,530,People Development,6644,Car Fuel,6644 Car Fuel,7,50.663,160.48
+Headquarters,620,Marketing,6644,Car Fuel,6644 Car Fuel,6,129.739,726.47
+Headquarters,730,Store Development,6644,Car Fuel,6644 Car Fuel,18,507.262,2813.11
+Headquarters,730,Store Development,6645,Car Repair & Tires,6645 Car Repair & Tires,7,0.000,347.54
+Headquarters,735,Fleet,6604,Truck Fuel,6604 Truck Fuel,8,151.711,788.65
+Headquarters,735,Fleet,6644,Car Fuel,6644 Car Fuel,20,476.761,2146.22
+Headquarters,735,Fleet,6711,Overnight Shipping,6711 Overnight Shipping,1,0.000,135.50
+Headquarters,740,Risk Management,6644,Car Fuel,6644 Car Fuel,3,55.567,184.06
+Millwork,450,McCoys Millworks,6604,Truck Fuel,6604 Truck Fuel,219,6170.013,33974.40
+Millwork,450,McCoys Millworks,6644,Car Fuel,6644 Car Fuel,52,837.946,2907.38
+,,TOTAL,,,,3235,105922.306,571031.43

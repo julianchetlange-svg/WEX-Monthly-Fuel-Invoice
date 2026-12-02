@@ -93,7 +93,6 @@ footer{margin-top:36px;color:var(--text-secondary);font-size:12px}
     <h2>Downloads for accounting</h2>
     <div class="dl">
       <button class="primary" onclick="dlSummary()">Accounting summary · Location × GL (CSV)</button>
-      <button onclick="dlPivot()">Location by GL, one row per location (CSV)</button>
       <button onclick="dlDetail()">Transaction detail with coding (CSV)</button>
       <button id="invBtn" onclick="dlInvoice()" hidden>WEX invoice (PDF)</button>
     </div>
@@ -312,14 +311,6 @@ function dlSummary(){
     rows.push([r.Region,r.LocDisp,r.LocName,r.GL,r.GLDesc,`${r.GL} ${r.GLDesc}`,r.Transactions,r.Gallons.toFixed(3),r.Amount.toFixed(2)]);
   rows.push(['','','TOTAL','','','',sum(S,r=>r.Transactions),sum(S,r=>r.Gallons).toFixed(3),total.toFixed(2)]);
   save(`WEX_${tag}_Accounting_Summary_Location_GL.csv`, rows);
-}
-function dlPivot(){
-  const rows=[['Region','Location Code','Location Name',...GLS.map(g=>g.code+' '+g.name),'Total']];
-  for(const rn of regionOrder) for(const L of Object.values(regions[rn].locs).sort(locSort)){
-    const v=GLS.map(g=>L.gl[g.code]||0); rows.push([rn,L.code,L.name,...v.map(n=>n.toFixed(2)),sum(v,n=>n).toFixed(2)]);
-  }
-  rows.push(['','','TOTAL',...GLS.map(g=>sum(S.filter(r=>r.GL===g.code),r=>r.Amount).toFixed(2)),total.toFixed(2)]);
-  save(`WEX_${tag}_Location_by_GL.csv`, rows);
 }
 function dlInvoice(){
   const bin=atob(DATA.invoice_pdf), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i);
