@@ -75,6 +75,15 @@ ul.rules{margin:0;padding-left:20px} ul.rules li{margin:4px 0}
 code{font-size:12.5px;background:var(--grid);padding:1px 5px;border-radius:4px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+nav.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--border)}
+nav.tabs a{padding:10px 16px;text-decoration:none;color:var(--text-secondary);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:8px}
+nav.tabs a:hover{color:var(--text-primary)}
+nav.tabs a.active{color:var(--accent);border-bottom-color:var(--brand-yellow)}
+.panel[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chips button{padding:6px 12px;border-radius:999px;font-size:13px}
+.chips button.on{background:var(--brand);border-color:var(--brand);color:var(--brand-yellow)}
+.chips button .c{color:inherit;opacity:.75;margin-left:4px}
 footer{margin-top:36px;color:var(--text-secondary);font-size:12px}
 </style>
 </head>
@@ -86,6 +95,11 @@ footer{margin-top:36px;color:var(--text-secondary);font-size:12px}
 </div></header>
 <div class="wrap">
 
+<nav class="tabs">
+  <a href="#summary" data-tab="summary" class="active">Summary</a>
+  <a href="#review" data-tab="review">Review items <span class="flag" id="tabCount"></span></a>
+</nav>
+<div class="panel" id="panel-summary">
 <div class="kpis" id="kpis"></div>
 
 <section>
@@ -146,15 +160,18 @@ footer{margin-top:36px;color:var(--text-secondary);font-size:12px}
   </div>
 </section>
 
+</div>
+
+<div class="panel" id="panel-review" hidden>
 <section>
   <div class="card">
     <h2>Review items <span class="flag" id="flagCount"></span></h2>
-    <p class="muted" style="margin-top:-4px">These lines are coded and included in the totals above. They're listed so fleet and accounting can confirm them.</p>
-    <div class="scroll" style="max-height:420px">
-      <table id="flags"><thead><tr><th>Type</th><th>Unit / Card</th><th style="text-align:left">Detail</th><th>Amount</th></tr></thead><tbody></tbody></table>
-    </div>
+    <p class="muted" style="margin-top:-4px">These lines are already coded and included in the Summary totals. They're listed so fleet and accounting can confirm them.</p>
+    <div class="chips" id="chips"></div>
+    <table id="flags"><thead><tr><th>Type</th><th>Unit / Card</th><th style="text-align:left">Detail</th><th>Amount</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
   </div>
 </section>
+</div>
 
 <footer>Sources: WEX billing file (__SRC_WEX__) and Daily Fleet Asset Report (__SRC_ROSTER__). Generated __GENERATED__.</footer>
 </div>
@@ -295,7 +312,28 @@ $('#recon').innerHTML = byGL.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${usd(v)}</
 
 // ---- flags
 $('#flagCount').textContent = DATA.flags.length + ' items';
-$('#flags tbody').innerHTML = DATA.flags.map(f=>`<tr><td>${esc(f.type)}</td><td>${esc(f.unit)}</td><td style="text-align:left;white-space:normal">${esc(f.detail)}</td><td>${usd(f.amount)}</td></tr>`).join('');
+$('#tabCount').textContent = DATA.flags.length;
+const ftypes = [...new Set(DATA.flags.map(f=>f.type))];
+let fsel = null;
+function renderFlags(){
+  const rows = DATA.flags.filter(f=>!fsel || f.type===fsel).sort((a,b)=>a.type===b.type ? b.amount-a.amount : ftypes.indexOf(a.type)-ftypes.indexOf(b.type));
+  $('#chips').innerHTML = [`<button class="${fsel?'':'on'}" data-t="">All <span class="c">${DATA.flags.length}</span></button>`]
+    .concat(ftypes.map(t=>{const g=DATA.flags.filter(f=>f.type===t); return `<button class="${fsel===t?'on':''}" data-t="${esc(t)}">${esc(t)} <span class="c">${g.length} · ${usd0(sum(g,f=>f.amount))}</span></button>`})).join('');
+  $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{fsel=b.dataset.t||null; renderFlags();});
+  $('#flags tbody').innerHTML = rows.map(f=>`<tr><td>${esc(f.type)}</td><td>${esc(f.unit)}</td><td style="text-align:left;white-space:normal">${esc(f.detail)}</td><td>${usd(f.amount)}</td></tr>`).join('');
+  $('#flags tfoot').innerHTML = `<tr><td colspan="3"><b>${rows.length} item${rows.length===1?'':'s'}</b></td><td><b>${usd(sum(rows,f=>f.amount))}</b></td></tr>`;
+}
+renderFlags();
+
+// ---- tabs
+function showTab(t){
+  if(!['summary','review'].includes(t)) t='summary';
+  document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('active',a.dataset.tab===t));
+  $('#panel-summary').hidden = t!=='summary'; $('#panel-review').hidden = t!=='review';
+  if(t==='summary') renderChart();
+}
+addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
 
 // ---- CSV downloads
 function csv(rows){ return rows.map(r=>r.map(v=>{v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',')).join('\r\n'); }
