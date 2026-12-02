@@ -94,10 +94,7 @@ for u, g in d[d.Moved].groupby('ComVehNum'):
 mm = d[d.OnRoster & ~d.Moved & (d.CardLoc != d.LocCode)]
 for u, g in mm.groupby('ComVehNum'):
     flags.append({'type':'Card account ≠ roster location','unit':u,'detail':f"WEX card in account {g.AcctName.iloc[0]}, roster bills to {g.LocCode.iloc[0]} {g.LocName.iloc[0]} (billed per roster)",'amount':round(g.NetTotal.sum(),2)})
-gt = d[(d.Class=='Truck') & d.OnRoster & d.ProductName.isin(UNL)]
-for u, g in gt.groupby('ComVehNum'):
-    rnd = int(((g.NetTotal % 1)==0).sum())
-    flags.append({'type':'Gasoline on truck card','unit':u,'detail':f"{len(g)} gasoline purchase(s) on a Truck-class unit ({g['Asset Template Name'].iloc[0]}){f'; {rnd} in round-dollar amounts' if rnd else ''}. Coded 6604 per roster; confirm use",'amount':round(g.NetTotal.sum(),2)})
+# Gasoline on Truck-class units is not flagged: pumps sometimes misclassify diesel as gasoline. Coded 6604 per roster.
 oth = d[d.ProductName.isin(['OTH'])]
 for u, g in oth.groupby('ComVehNum'):
     flags.append({'type':'General merchandise','unit':u,'detail':f"{len(g)} line(s) at {g.SiteName.iloc[0]}; coded with fuel ({g.GL.iloc[0]})",'amount':round(g.NetTotal.sum(),2)})
